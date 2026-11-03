@@ -30,11 +30,11 @@
   "files": {
     "agent/bin/start-craft-mcp.sh": {
       "mode": "0755",
-      "sha256": "f746b3ccb767fb18ff25ecbe9e52a8cb638c18945d77b1d56cae02702ad590fc"
+      "sha256": "173721edefecb8b2de60f535eb1de408b82f99154702b4cdf971afd76df3fb97"
     },
     "agent/skills/crafting-apps/SKILL.md": {
       "mode": "0644",
-      "sha256": "5d27f091ee97e5bd705a7aaaa5002a565304571cbaed9123d8368a15c43fc92a"
+      "sha256": "2a88466e2a4418d4c9589e6f9aeb0c6dcecefd0bd36b8e250c0c77becdc124e7"
     },
     "agent/skills/crafting-apps/vectorcraft.md": {
       "mode": "0644",
@@ -42,11 +42,11 @@
     },
     "agent/craft/mcp.json": {
       "mode": "0644",
-      "sha256": "2c233b04f37d06dd46fbaecdabb4f9246d10c60989719cdbb69aa9340985377e"
+      "sha256": "32fa6efda51a95e1875b4004e83889dc8f5705d3d7448a4f8b8a76509139ddbd"
     },
     "agent/craft/packages.json": {
       "mode": "0644",
-      "sha256": "7252b941d34fb3f4892e2e321cd6b790825a11f8eabfaa4cc66fe62849f7629d"
+      "sha256": "11a1aa9e62456ccfc3d29ead333324864efc917c702ae63476e18d90102b1a97"
     }
   }
 }

@@ -8,9 +8,10 @@ import sys
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-APPS = dict(photocraft='0.10.0', vectorcraft='0.13.1', cadcraft='0.8.0', soundcraft='0.8.0',
-            figcraft='0.7.0', designcraft='0.9.0', lightcraft='0.9.1', filmcraft='0.9.0',
-            effectcraft='0.11.1', pdfcraft='0.9.0', wordcraft='0.8.0', deckcraft='0.8.0', gridcraft='0.8.0')
+APPS = dict(photocraft='0.20.1', vectorcraft='0.21.0', cadcraft='0.17.0', soundcraft='0.17.0',
+            figcraft='0.15.0', designcraft='0.17.0', lightcraft='0.18.0', filmcraft='0.17.0',
+            effectcraft='0.21.0', pdfcraft='0.18.0', wordcraft='0.15.0', deckcraft='0.15.0',
+            gridcraft='0.16.0', texturecraft='0.3.0')
 NEW = list(APPS)[4:]
 
 
@@ -21,6 +22,14 @@ def module(name):
     result = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(result)
     return result
+
+
+def test_texturecraft_template_and_guidance():
+    config = json.loads((ROOT / 'pi/agent/craft/mcp.json').read_text())
+    assert config == template(APPS)
+    guidance = (ROOT / 'pi/agent/skills/crafting-apps/SKILL.md').read_text()
+    assert '| TextureCraft | `.artcraft/texturecraft-workspace` | absolute read/write roots' in guidance
+    assert 'TextureCraft' in guidance and 'command_list' in guidance
 
 
 def test_release_manifest_matches_expected_versions():
@@ -62,7 +71,7 @@ def test_new_launcher_exact_contract(tmp_path, app):
     if app == 'figcraft': argv += ['--no-system-fonts']
     if app == 'filmcraft': argv += ['--data-dir', str(root / 'data')]
     if app == 'pdfcraft': argv += ['--root', str(root)]
-    if app in ('effectcraft', 'wordcraft'):
+    if app in ('effectcraft', 'wordcraft', 'texturecraft'):
         argv += ['--automation-read-root', str(root), '--automation-write-root', str(root)]
     assert got['argv'] == argv
     assert got['cwd'] == str(root)

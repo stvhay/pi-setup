@@ -130,7 +130,7 @@ The Craft launcher must already be executable at source and destination.
 
 --craft is a separate scoped path: pinned Craft tools, six named assets, MCP merge.
 No bulk rsync, unrelated packages/settings, deletions, or app starts.
---craft-apps CSV    Named apps to install (default all thirteen).
+--craft-apps CSV    Named apps to install (default all fourteen).
 --craft-local PATH  Reuse verified install directories under PATH before download.
 --craft-download    Permit missing pinned CLI archives to be downloaded.
 --craft-enable      Explicitly enable selected apps; otherwise preserve existing

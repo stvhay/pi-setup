@@ -15,7 +15,7 @@ import tempfile
 import zipfile
 
 APPS = ('photocraft', 'vectorcraft', 'cadcraft', 'soundcraft', 'figcraft', 'designcraft',
-        'lightcraft', 'filmcraft', 'effectcraft', 'pdfcraft', 'wordcraft', 'deckcraft', 'gridcraft')
+        'lightcraft', 'filmcraft', 'effectcraft', 'pdfcraft', 'wordcraft', 'deckcraft', 'gridcraft', 'texturecraft')
 REQUIREMENT = ('=anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] exists '
                'and certificate leaf[field.1.2.840.113635.100.6.1.13] exists '
                'and certificate leaf[subject.OU] = "DJ6XS33FX8" and notarized')

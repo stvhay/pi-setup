@@ -11,7 +11,7 @@ import tempfile
 
 APPS = ("photocraft", "vectorcraft", "cadcraft", "soundcraft", "figcraft",
         "designcraft", "lightcraft", "filmcraft", "effectcraft", "pdfcraft",
-        "wordcraft", "deckcraft", "gridcraft")
+        "wordcraft", "deckcraft", "gridcraft", "texturecraft")
 
 TEMPLATE = {"mcpServers": {"photocraft-pilot": {
     "command": "agent/bin/start-craft-mcp.sh", "args": ["photocraft"],

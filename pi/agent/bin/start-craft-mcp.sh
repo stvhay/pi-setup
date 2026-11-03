@@ -2,19 +2,18 @@
 set -eu
 
 fail() { printf '%s\n' "craft-mcp: $*" >&2; exit 1; }
-usage() { printf '%s\n' 'usage: start-craft-mcp.sh photocraft|vectorcraft|cadcraft|soundcraft|figcraft|designcraft|lightcraft|filmcraft|effectcraft|pdfcraft|wordcraft|deckcraft|gridcraft' >&2; exit 2; }
+usage() { printf '%s\n' 'usage: start-craft-mcp.sh photocraft|vectorcraft|cadcraft|soundcraft|figcraft|designcraft|lightcraft|filmcraft|effectcraft|pdfcraft|wordcraft|deckcraft|gridcraft|texturecraft' >&2; exit 2; }
 [ "$#" -eq 1 ] || usage
 app=$1
 case "$app" in
-    photocraft) version=0.10.0; root=.artcraft/workspace ;;
-    vectorcraft) version=0.13.1; root=.artcraft/vectorcraft-workspace-recovery ;;
-    cadcraft) version=0.8.0; root=.artcraft/cadcraft-workspace ;;
-    soundcraft) version=0.8.0; root=.artcraft/soundcraft-workspace ;;
-    figcraft) version=0.7.0; root=.artcraft/figcraft-workspace ;;
-    designcraft|filmcraft|pdfcraft) version=0.9.0; root=.artcraft/$app-workspace ;;
-    lightcraft) version=0.9.1; root=.artcraft/lightcraft-workspace ;;
-    effectcraft) version=0.11.1; root=.artcraft/effectcraft-workspace ;;
-    wordcraft|deckcraft|gridcraft) version=0.8.0; root=.artcraft/$app-workspace ;;
+    photocraft) version=0.20.1; root=.artcraft/workspace ;;
+    vectorcraft) version=0.21.0; root=.artcraft/vectorcraft-workspace-recovery ;;
+    cadcraft|soundcraft|designcraft|filmcraft) version=0.17.0; root=.artcraft/$app-workspace ;;
+    figcraft|wordcraft|deckcraft) version=0.15.0; root=.artcraft/$app-workspace ;;
+    lightcraft|pdfcraft) version=0.18.0; root=.artcraft/$app-workspace ;;
+    effectcraft) version=0.21.0; root=.artcraft/effectcraft-workspace ;;
+    gridcraft) version=0.16.0; root=.artcraft/gridcraft-workspace ;;
+    texturecraft) version=0.3.0; root=.artcraft/texturecraft-workspace ;;
     *) usage ;;
 esac
 case "${HOME:-}" in
@@ -45,7 +44,7 @@ for dir do
 done
 
 if [ "$app" = cadcraft ]; then
-    # Upstream has no allowed-root flags. cwd is a convention, not confinement.
+    # This integration uses cwd only, not filesystem confinement.
     # Explicit ./ bypasses inherited CDPATH lookup and its stdout output.
     cd "./$root" || fail "cannot enter directory: $root"
     exec "$binary" mcp
